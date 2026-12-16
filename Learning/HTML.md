@@ -1,5 +1,6 @@
 # HTML
-HTML: 웹 문서를 만드는 언어
+## HTML: 웹 문서를 만드는 언어
+```
     <!DOCTYPE html> : 웹 문서 유형을 지정
     <html lang="ko"> : <html>문서의 시작 / </html>문서의 끝
                             lang으로 언어 지정
@@ -16,8 +17,10 @@ HTML: 웹 문서를 만드는 언어
             <p>javascript</p>
         </body>
     </html>
-    
-시맨틱 태그 (semantic tag): 의미와 역할을 부여하는 태그
+```
+## 시맨틱 태그 (semantic tag)
+```
+    의미와 역할을 부여하는 태그
                     - 웹 문서 구조를 만듬
                         ◊ <header>: 헤더 영역
                         ◊ <nav>: 같은 웹 문서 아네서 다른 위치로 연결하거나 다른 웹 문서로 연결하는 링크
@@ -33,7 +36,9 @@ HTML: 웹 문서를 만드는 언어
                                 <header>, <section>, <article>등 다른 시맨틱 태그 혼용 가능
                         ◊ <div>: 영역을 구별, 스타일로 문서 꾸미기
                             id, class 속성을 사용하여 구조를 만들거나 스타일 적용
-텍스트 태그
+```
+## 텍스트 태그
+```
     - <hn>: 제목을 나타내는 태그
         ○ 1~6의 숫자가 들어가고 클 수록 큰 제목
     ex) <h1> 큰 제목 </h1> 
@@ -64,12 +69,14 @@ HTML: 웹 문서를 만드는 언어
     <sub>	아래 첨자
     <sup>	위 첨자
     <span>	인라인 영역 구분
-    
+```
+## 목록 태그
+```
 순서가 있는 목록 태그
     - <ol> / <li>
     <ol>: 순서가 있는 목록 / start 속성을 이용하여 시작 번호 변경 가능
     <il>: 목록의 내용을 서술
-    
+
 순서가 없는 목록 태그
     - <ul> / <li>
     <ul>: 항목 앞에 작은 원이나 사각형을 붙여 구분
@@ -78,4 +85,101 @@ HTML: 웹 문서를 만드는 언어
     - <dl>, <dt>, <dd>
     <dl>
         <dt>이름</dt>
-<dd>값</dd>
+    <dd>값</dd>
+    </dl>
+```
+
+## 표 만들기
+```
+<table>
+    - <tr> : 행
+    - <td>: 열
+</table>
+    
+    - <th>: 제목 행
+
+표 구성
+    - <thead>: 제목
+    - <tbody>:본문
+    - <tfoot>: 요약
+
+행, 열 합치기
+    - rowspan="합칠 행의 셀의 개수"
+    - clospan="합칠 열의 셀의 개수"
+    
+열 묶기
+<colgroup>
+    <col>
+</colgroup>
+⚠️ <colgroup>, <col>은 <caption>태그 다음에 써야함
+
+<col>에는 span, 스타일 지정가능
+<col style="background-color: #99CCFF;">
+```
+
+
+## 멀티미디어 삽입
+```
+    - <img src="경로" alt="대체용 텍스트">
+
+사진 크기
+    - %: 현재 브라우저의 창 너비와 높이 기준으로 크기를 결정
+    - px: 해당 픽셀 크기로 고정
+
+오디오와 비디오 삽입
+    - <object width="" height="" data="파일"></object>: 외부 리소스를 HTML 문서 안에 삽입
+    data 속성에 멀티미디어 파일을 지정
+    ✅ PDF파일을 삽입하면 PDF리더기가 자동 포함
+
+    - <embed src="경로" width="" height="">:외부 콘텐츠를 웹페이지에 삽입
+    Object, audio, video 태그를 지원하지 않는 웹브라우저를 고려하여 <embed>사용
+
+✅ 웹 브라우저에서 지원하는 멀티미디어 파일
+-	확장자	설명
+비디오	mp4	무료(웹), 라이선스 ⭕️
+    webm	무료, 화질 우수
+오디오	mp3	무료, 대부분의 파일
+    mp4, m4a	AAC코덱을 사용 -> mp3의 문제점 개선
+
+    mp3	mp4	webm
+
+익스플로러	⭕️	⭕️	❌
+
+크롬	    ⭕️	⭕️	⭕️
+
+파이어폭스	⭕️	⭕️	⭕️
+
+사파리	⭕️	⭕️	❌
+
+오페라	⭕️	⭕️	⭕️
+
+ios 사파리	⭕️	⭕️	❌
+
+안드로이드 브라우저 ⭕️	⭕️	❌
+
+<audio>, <video>
+✅ HTML5부터 재생 플러그인 없이 웹브라우저 안에서 바로 재생 가능
+    
+    - <audio src="경로"></audio>
+    - <video src="경로"></video>
+    
+    - 속성
+    controls: 플레이어 화면에 컨트롤 바 표시
+    autoplay: 자동 실행
+    loop: 반복 재생
+    muted: 소리 제거
+    preload: 파일의 로딩 방법 지정 | auto, metadata, none | 기본값 auto
+    width, height: 크기 지정
+    poster="파일 이름": <video>속성으로 재생하기 전 표시 할 포스터 이미지
+
+    ✅ autoplay loop 설정으로 audio는 배경 음악 / video는 자동 재생
+```
+
+## 하이퍼 링크
+```
+    - <a>, href 속성
+    <a href="링크 주소"> 텍스트, 이미지 </a>
+
+    - target 속성: 링크를 새 탭으로 열기
+    target="_blank" 
+```
