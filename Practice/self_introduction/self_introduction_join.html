@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회원가입</title>
+    <link rel="stylesheet" href="./header.css">
+</head>
+<body>
+    <header>
+        <h1>회원가입</h1>
+    </header>
+    <main>
+        <form id="join">
+        <fieldset style="text-align: center;">
+            <legend>사용자 정보</legend>
+            <dl>
+                <dt>
+                    <label for="name">이름:</label>
+                    <input type="text" id="name" required autofocus>
+                </dt>
+                <dt>
+                    <label for="age">생년월일:</label>
+                    <input type="date" id="age" required>
+                </dt>
+                <dt>
+                    <label for="Email">Email:</label>
+                    <input type="email" id="uemail">
+                </dt>
+                <dt>
+                    <label for="phone">전화번호:</label>
+                    <input type="tel" id="uphone" placeholder="번호만 입력">
+                </dt>
+                
+            </dl>
+            <dl>
+                <dt>
+                    <label for="uid">ID:</label>
+                    <input type="text" id="uid" required>
+                    <input type="button" value="중복 검사">
+                    <br>
+                    <label for="pwd">PW:</label>
+                    <input type="password" id="pwd" required>
+                </dt>
+            </dl>
+        </fieldset>
+        
+        <fieldset>
+            <legend>약관동의</legend>
+            <input type="radio" name="mailing" id="mailing_y">
+            <label for="mailing_y">메일 수신 동의</label>
+            <input type="radio" name="mailing" id="mailing_n" checked>
+            <label for="mailing_n">메일 수신 거부</label>
+
+            <br>
+            <fieldset>
+                <input type="button" value="이용 규칙" onclick= "window.open('./join_rule.html')">
+                <br>
+                <h3 style="text-align: center;">이용 규칙을 잘 숙지하고 동의하시겠습니까?</h3>
+                
+                <fieldset style="text-align: center;">
+                <input type="radio" name="understand" id="understand_y">
+                <label for="understand_y">동의</label>
+                <input type="radio" name="understand" id="understand_n">
+                <label for="understand_n">거부</label>
+                </fieldset>
+            </fieldset>
+            <input type="submit" value="가입">
+            <br>
+            <input type="reset" value="입력 취소">
+        </fieldset>
+        </form>
+    </main>
+
+    <footer><a href="./self_introduction_info.html">Home</a></footer> | <a href="./self_introduction_Login.html">Login</a></footer>
+</body>
+</html>
