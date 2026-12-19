@@ -1,12 +1,19 @@
-# .venv 파일 제외
-
+# Virtual Environment
 .venv/
 venv/
 
-# 환경 변수 파일 제외
-env/
-.env
-*.env
+# Python Cache
+__pycache__/
+*.py[cod]
 
-# 에디터 제외
+# Environment Variables
+.env
+.env.*
+
+# IDE
 .vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
