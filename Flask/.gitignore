@@ -1,0 +1,12 @@
+# .venv 파일 제외
+
+.venv/
+venv/
+
+# 환경 변수 파일 제외
+env/
+.env
+*.env
+
+# 에디터 제외
+.vscode/
