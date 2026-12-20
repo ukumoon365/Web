@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>회원가입</title>
-    <link rel="stylesheet" href="./header.css">
+    <link rel="stylesheet" href="./self_introduction.css">
 </head>
 <body>
     <header>
@@ -54,7 +54,10 @@
 
             <br>
             <fieldset>
-                <input type="button" value="이용 규칙" onclick= "window.open('./join_rule.html')">
+                <div style="text-align: center;">
+                    <input type="button" value="이용 규칙" onclick= "window.open('./join_rule.html')">
+                </div>
+                
                 <br>
                 <h3 style="text-align: center;">이용 규칙을 잘 숙지하고 동의하시겠습니까?</h3>
                 
@@ -65,9 +68,10 @@
                 <label for="understand_n">거부</label>
                 </fieldset>
             </fieldset>
-            <input type="submit" value="가입">
-            <br>
-            <input type="reset" value="입력 취소">
+            <div style="text-align: center;">
+                <input type="submit" value="가입"> |
+                <input type="reset" value="입력 취소">
+            </div>
         </fieldset>
         </form>
     </main>

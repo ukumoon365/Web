@@ -1,5 +1,5 @@
 body {
-    background-color: #80ececc7;
+    background-color: #37baba79;
 }
 
 h1 {
@@ -29,9 +29,4 @@ footer{
     color: #fff;
     text-align: center;
     font-size: small;
-}
-
-dt {
-    border:solid #222 0.1px;
-    border-width: 5px;
 }
