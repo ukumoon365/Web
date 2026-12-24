@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List</title>
+    <link rel="stylesheet" href="../static/style.css">
+    <style>
+        button {
+            width: 100px; height: 40px;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="corinthia-regular"  
+    style="text-align: center; font-size: 250px; letter-spacing: 20px;">
+    Todo List
+    </h1>
+
+    <fieldset style="border: solid 2px; width: 40%; margin: auto; ">
+        {% if todo_list %}
+            {% for todo in todo_list %}
+                <dl>
+                    <dt style="text-align: center;"> <a href="content{{ todo.index }}"> {{ todo.subject}} </a></dt>
+                </dl>
+            {% endfor %}
+        {% else %}
+            <p style="text-align: center;">할 일이 없습니다.</p>
+        {% endif %}
+    </fieldset>
+
+    <div style="width: 300px; margin: auto; margin-top: 30px; text-align: center;">
+    <button id="left">
+        <a href="/write">할 일 적기</a>
+    </button>
+
+    <form action="/delete_all2" method="get" style="margin-top: 30px;">
+        <button type="submit" id="right">
+            초기화
+        </button>
+    </form>
+</div>
+</body>
+</html>

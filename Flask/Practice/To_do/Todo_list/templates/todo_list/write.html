@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TO DO</title>
+    <link rel="stylesheet" href="../static/style.css">
+    <style>
+        button {
+                width: 15%;
+                height: 5%
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <fieldset style="border: solid 2px; text-align: center; width: 50%;" id="left">
+            <legend>
+                <h1 class="corinthia-regular" style="font-weight: 300; letter-spacing: 20px;">
+                    TO-DO
+                </h1>
+            </legend>
+            <fieldset>
+                <form action="/" method="get">
+                    <button class="pacifico-regular" style="font-size: medium; letter-spacing:3px">
+                        HOME
+                    </button>
+                </form>
+            </fieldset>
+            <form action="/write" method="post">
+                <fieldset style="border: solid 0.5px; text-align: center;  margin-bottom: -20px;">
+                <legend for="subject" class="cedarville-cursive-regular">
+                    Subject
+                </legend>
+                <input type="text" name="subject" id="to_do" autofocus>
+                </fieldset>
+                <br>
+                <label for="content" class="cedarville-cursive-regular"
+                    style="font-size: 40px; font-weight:100; display: block; margin-bottom: -10px;" >
+                    Content
+                </label>
+                <textarea cols="50%" rows="50%" name="content" id="content"></textarea>
+                <br>
+                <button type="submit">완료</button>
+            </form>
+                
+        </fieldset>
+        <fieldset style="border: solid 2px; text-align: center; width: 50%;" id="right">
+            <legend>
+                <h1 class="corinthia-regular" style="font-weight: 300; letter-spacing: 20px;">
+                    List
+                </h1>
+            </legend>
+
+            {% if todo_list %}
+            {% for todo in todo_list %}
+            <dl>
+                <dt> <a href="/content{{ todo.index }}"> {{ todo.subject}} </a></dt>
+            </dl>
+            {% endfor %}
+            {% else %}
+                <p>할 일이 없습니다.</p>
+            {% endif %}
+        <form action="/delete_last_one" method="get">
+            <button type="submit">지우기</button>
+        </from>
+        <form action="/delete_all" method="get">
+            <button type="submit">초기화</button>
+        </form> 
+        </fieldset>
+    </div>
+
+</body>
+
+</html>
